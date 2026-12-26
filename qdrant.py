@@ -1,3 +1,5 @@
+import sys
+
 from dotenv import load_dotenv
 
 from pathlib import Path
@@ -8,7 +10,10 @@ from langchain_qdrant import QdrantVectorStore
 
 load_dotenv()
 
-pdf_path = Path(__file__).parent / "React-Notes-Merged.pdf"
+if len(sys.argv) != 2:
+    sys.exit("Usage: python qdrant.py path/to/file.pdf")
+
+pdf_path = Path(sys.argv[1])
 
 # Loading
 loader = PyPDFLoader(file_path=pdf_path)
